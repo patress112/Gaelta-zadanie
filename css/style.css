@@ -20,7 +20,7 @@
 } 
   
 
-/* Cart button bude skryté*/
+/* Cart button bude skrytý*/
 .product .add-to-cart-button {
     opacity: 0;
 }
@@ -30,7 +30,7 @@
     opacity: 1;
 }
 
-/* Obal obrázka musí mať relatívnu pozíciu, aby sa voči nemu badge správne zarovnal */
+/* Obal obrázka / rodič musí mať relatívnu pozíciu, aby sa voči nemu badge správne zarovnal */
 .image {
     position: relative; 
     display: inline-block; /* Aby sa kontajner prispôsobil veľkosti obrázka */
@@ -54,14 +54,14 @@
     font-size: 11px; /* Menšie písmo, aby sa slovo zmestilo do kruhu */
     font-weight: bold;
     
-    /* Umiestnenie vľavo hore na obrázku */
+    /* Umiestnenie odznaku vľavo hore na obrázku */
     position: absolute; 
     top: 75px; 
     left: 150px; 
     z-index: 10; 
 }
 
-/* Štýl pre info o doprave */
+/*Info o doprave */
 .shipping-info { 
     color: #007bff; /* Modrá */
     font-weight: bold; 
