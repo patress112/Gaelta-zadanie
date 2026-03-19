@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>🔰 Badge Component</title>
+</head>
+<body>
+    
+    <div class="product" data-date-created="2026-03-15">
+        <div class="image">
+            Obrázok produktu
+            <img class="product-image" src="/img/dodge_viper.jpg" alt="">
+        </div>
+        <div class="price-wrapper">
+            Cena: <span class="price-final">40,00 €</span>
+        </div>
+        <button class="add-to-cart-button"> 
+            Add to cart
+        </button>
+    </div>
+
+    <div class="product" data-date-created="2026-01-01">
+        <div class="image">Obrázok produktu
+            <img class="product-image" src="/img/dodge_viper.jpg" alt="">
+        </div>
+        <div class="price-wrapper">
+            Cena: <span class="price-final">120,00 €</span>
+        </div>
+        <button class="add-to-cart-button"> 
+            Add to cart
+        </button>
+    </div>
+
+    <script>
+        // Pridáme EventListener - po načítaní stránky sa spustí anonymná funkcia
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vytvoríme konštantu products, do nej vložíme zoznam všetkých elementov triedy .product
+            const products = document.querySelectorAll('.product');
+
+            // Pomocou forEach cyklu prejdeme cez všetky produkty
+            products.forEach(product => {
+                // Ak chceme zistiť, či spadá produkt medzi „novinky," potrebujeme evidovať dátum pridania a vypočítať, či bol pridaný pred menej, než 30 dňami
+                // Do konštanty dateAdded vložíme inštanciu Date, ktorá má v parametri dátum vytvorenia aktuálne iterovaného produktu
+                const dateAdded = new Date(product.dataset.dateCreated);
+                // Do konštanty thirtyDaysAgo vložíme inštanciu Date bez parametrov
+                const thirtyDaysAgo = new Date();
+                // Následne tejto konštante nastavíme dátum kedy najneskôr mohol byť produkt pridaný, aby sa zobrazil badge „novinka"
+                // Dátum nastavíme tak, že zistíme aktuálny dátum cez getDate() a od nej odpočítame 30
+                thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+                // Ak je dátum pridania produktu skorší než je dátum v konštante thirtyDaysAgo, vykoná sa podmienka
+                if (dateAdded > thirtyDaysAgo) {
+                    // V konštante badge vytvoríme <span> element
+                    const badge = document.createElement('span');
+                    // Priradíme mu class .new-badge
+                    badge.className = 'new-badge';
+                    // Do elementu vložíme text „Novinka"
+                    badge.innerText = 'Novinka';
+                    // Napokon vyberieme obrázok produktu a k nemu prilepíme <span> element v konštante badge
+                    product.querySelector('.image').appendChild(badge);
+                }
+
+                // DOPRAVA ZDARMA
+                // Do konštanty priceText uložíme hodnotu elementu s classom .price-final
+                const priceText = product.querySelector('.price-final').innerText;
+                // Zmeníme string v priceText na číslo, s ktorým program vie pracovať cez parseFloat()
+                const price = parseFloat(priceText.replace(/[^0-9,]/g, '').replace(',', '.'));
+
+                // Ak je cena menšia než 50, vykoná sa podmienka
+                if (price < 50) {
+                    // Vytvoríme odstavec a uložíme ho do konštanty shippingInfo
+                    const shippingInfo = document.createElement('p');
+                    // shippingInfo priradíme triedu .shipping-info
+                    shippingInfo.className = 'shipping-info';
+                    // Do odstavca vložíme text „Doprava zadarmo nad 50€," aby sme zákazníka motivovali k vyššej útrate
+                    shippingInfo.innerHTML = '🚚 Doprava zadarmo nad 50 €';
+                    // Tento odstavec potom vložíme do karty daného produktu tam, kde je zobrazená cena (napr div s classom .price-wrapper)
+                    product.querySelector('.price-wrapper').appendChild(shippingInfo);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

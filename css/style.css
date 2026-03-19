@@ -1,0 +1,70 @@
+.product {
+    border: 1px solid black;
+    margin: 20px auto;
+    width: 50%;
+
+}
+
+/* Skrytie tlačidla */
+.product-image {
+    width: 750px;
+    height: 500px;
+}
+
+.add-to-cart-button {
+    background-color: green;
+    color: wheat;
+    border-radius: 10%;
+    padding: 1em;
+    margin: 1em;
+} 
+  
+
+/* Cart button bude skryté*/
+.product .add-to-cart-button {
+    opacity: 0;
+}
+
+/* Keď budeme hoverovať nad kartou produktu, cart button (s triedou .add-to-cart-button) sa zobrazí */
+.product:hover .add-to-cart-button {
+    opacity: 1;
+}
+
+/* Obal obrázka musí mať relatívnu pozíciu, aby sa voči nemu badge správne zarovnal */
+.image {
+    position: relative; 
+    display: inline-block; /* Aby sa kontajner prispôsobil veľkosti obrázka */
+}
+
+/* Zelený kruhový odznak / badge */
+.new-badge { 
+    background-color: #1ea33d;
+    color: white; 
+    
+    /* Vytvorenie kruhu */
+    width: 65px; 
+    height: 65px;
+    border-radius: 50%; 
+    
+    /* Vycentrujeme text na stred */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 11px; /* Menšie písmo, aby sa slovo zmestilo do kruhu */
+    font-weight: bold;
+    
+    /* Umiestnenie vľavo hore na obrázku */
+    position: absolute; 
+    top: 75px; 
+    left: 150px; 
+    z-index: 10; 
+}
+
+/* Štýl pre info o doprave */
+.shipping-info { 
+    color: #007bff; /* Modrá */
+    font-weight: bold; 
+    font-size: 0.85em; 
+    margin-top: 5px;
+}
